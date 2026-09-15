@@ -1,0 +1,2 @@
+import { FileAudio, FileVideo, Music2 } from "lucide-react";
+export const modes = [{ id: "video-transcript", label: "Video → Transcript", helper: "Captions, dialogue and clean text", icon: FileVideo, accepts: ["video/*"] }, { id: "video-audio", label: "Video → Audio", helper: "Extract a WAV audio track", icon: Music2, accepts: ["video/*"] }, { id: "audio-transcript", label: "Audio → Transcript", helper: "Turn any supported audio into text", icon: FileAudio, accepts: ["audio/*"] }];
