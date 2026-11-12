@@ -24,7 +24,8 @@ async function request(path, options = {}) {
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
 
-  if (response.status === 401) {
+  // A failed sign-in is not an expired session. Only clear an existing session.
+  if (response.status === 401 && session?.token) {
     saveSession(null);
     window.dispatchEvent(new Event("verba:session-expired"));
   }
@@ -39,6 +40,7 @@ async function request(path, options = {}) {
 export const auth = {
   login: (payload) => request("/Auth/login", { method: "POST", body: JSON.stringify(payload) }),
   register: (payload) => request("/Auth/register", { method: "POST", body: JSON.stringify(payload) }),
+  googleLogin: (payload) => request("/Auth/google-login", { method: "POST", body: JSON.stringify(payload) }),
   refresh: (refreshToken) => request(`/Auth/refresh-token?refreshToken=${encodeURIComponent(refreshToken)}`, { method: "POST" }),
   revoke: (refreshToken) => request(`/Auth/revoke-token?refreshToken=${encodeURIComponent(refreshToken)}`, { method: "POST" })
 };
